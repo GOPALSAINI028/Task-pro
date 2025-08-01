@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Pro-Home</title>
+    <link rel="stylesheet" href="index2.css">
+</head>
+<body>
+    <div class="container">
+
+        <nav class="navbar">
+            <div class="logo">
+                <a href="#">
+                    <span class="logo-icon">
+                
+                    </span>
+                </a>
+                Task Pro
+            </div>
+            <div class="search-box">
+             <input type="text" id="searchInput" placeholder="Search Title......" />
+             </div>
+             <div id="searchResults" class="search-results"></div>
+            <ul>
+                 <li><a href="Tasks.html">Tasks page</a></li>
+                <li><a href="sign up.html" id="signuplink"> sign up</a></li>
+                <li><a href="#"id="logoutBtn" style ="display: none;"> logout</a></li>
+         </ul>
+         </nav>
+           <div class="welcome">
+            <h1> </h1>
+            <p id="date"></p>
+        </div>
+            <div class="status-box">
+            <div class="card">
+                <h4>Total Tasks</h4>
+                <p id="total_tasks">0</p>
+        </div>
+            <div class="card">
+                <h4>Pending Tasks</h4>
+                <p id="pending_tasks">0</p>
+            </div>
+                <div class="card">
+                <h4>Completed Task</h4>
+                <p id="completed_tasks">0</p>
+            </div>
+        </div>
+
+</div>
+</body>
+<script src="index.js"></script>
+</html>

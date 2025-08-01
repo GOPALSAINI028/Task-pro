@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Pro-Login</title>
+    </head>
+<body>
+    <style>
+ *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #1b2347,  #252181);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+}
+.login-box {
+  background: rgba(19, 17, 17, 0.2);
+  border-radius: 20px;
+  padding: 40px 40px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 30px rgba(251, 253, 255, 0.25);
+  color:rgb(241, 235, 235);
+  animation: slideIn 2.6s ease-in-out;
+}
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity:1;
+    transform: translateY(0);
+  }
+}
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+.input-group {
+  margin-bottom: 40px;
+}
+.input-group label {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 5 px;
+}
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 1rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  transition: 0.8s;
+}
+.input-group input:focus {
+  background-color: rgba(13, 12, 12, 0.3);
+}
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #2e2424;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover {
+  background: #f1f1f1;
+}
+.signup {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.signup a {
+  color: #e77676;
+  text-decoration: underline;
+}
+    </style>
+    <div class="login-container">
+    <div class="login-box">
+      <h2>Login Us</h2>
+      <form id="loginForm">
+        
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" required />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password" required />
+        </div>
+        
+            <button type="submit">Login</button>
+        <p class="signup">Don't have an account? <a href="sign up.html">Sign up</a></p>
+      </form>
+    </div>
+  </div>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      let username = document.getElementById("username").value;
+      let password = document.getElementById("password").value;
+      let storedUser = JSON.parse(localStorage.getItem("user"));
+
+      if   (storedUser && storedUser.username === username && storedUser.password === password) {
+        localStorage.setItem("loggedInUser", JSON.stringify(storedUser));
+        alert("Login successful!");
+        window.location.href = "index.html";
+      } else {
+        alert("Invalid username or password");
+      }
+    });
+  </script>
+</body>
+</html>
